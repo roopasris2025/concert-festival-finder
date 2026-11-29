@@ -1,0 +1,17 @@
+{
+  "name": "concert-festival-finder",
+  "version": "1.0.0",
+  "description": "Premium concert and music festival discovery platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "serve": "npx serve ."
+  },
+  "keywords": ["concert", "festival", "music", "events", "discovery"],
+  "author": "Portfolio Project",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.0"
+  }
+}

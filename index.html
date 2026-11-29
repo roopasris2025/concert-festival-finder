@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Concert Festival Finder - Discover. Explore. Experience. Premium concert and music festival discovery platform." />
+  <title>Concert Festival Finder | Discover. Explore. Experience.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar glass" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo" data-page="home">
+        <span class="logo-icon">♪</span>
+        <span class="logo-text">CONCERT<span class="accent">FINDER</span></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active" data-page="home">Home</a>
+        <a href="#explore" class="nav-link" data-page="explore">Explore</a>
+        <a href="#artists" class="nav-link" data-page="artists">Artists</a>
+        <a href="#festivals" class="nav-link" data-page="festivals">Festivals</a>
+        <a href="#map" class="nav-link" data-page="map">Map</a>
+        <a href="#wishlist" class="nav-link" data-page="wishlist">Wishlist <span class="badge" id="wishlistBadge">0</span></a>
+        <a href="#planner" class="nav-link" data-page="planner">Budget Planner</a>
+        <a href="#match" class="nav-link" data-page="match">Smart Match</a>
+      </div>
+      <button class="theme-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="app">
+    <!-- HOME PAGE -->
+    <section id="page-home" class="page active">
+      <header class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <p class="hero-tag">Discover. Explore. Experience.</p>
+          <h1 class="hero-title">Find Your Next<br><span class="gradient-text">Unforgettable Live Experience</span></h1>
+          <p class="hero-subtitle">Discover upcoming concerts, music festivals, and live performances tailored to your taste.</p>
+          <div class="search-bar glass">
+            <input type="text" id="heroSearch" placeholder="Search artist, event, city or venue..." />
+            <select id="heroGenre">
+              <option value="">All Genres</option>
+              <option value="Rock">Rock</option>
+              <option value="Pop">Pop</option>
+              <option value="EDM">EDM</option>
+              <option value="Hip-Hop">Hip-Hop</option>
+              <option value="Jazz">Jazz</option>
+              <option value="Classical">Classical</option>
+              <option value="Indie">Indie</option>
+              <option value="Bollywood">Bollywood</option>
+            </select>
+            <button class="btn-primary" id="heroSearchBtn">Explore Events</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><span class="stat-num" id="statEvents">120+</span><span class="stat-label">Events</span></div>
+            <div class="stat"><span class="stat-num" id="statArtists">80+</span><span class="stat-label">Artists</span></div>
+            <div class="stat"><span class="stat-num" id="statCities">40+</span><span class="stat-label">Cities</span></div>
+          </div>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="section-header">
+          <h2>Featured Concerts</h2>
+          <a href="#explore" class="see-all" data-page="explore">See all →</a>
+        </div>
+        <div class="cards-grid" id="featuredEvents"></div>
+      </section>
+
+      <section class="section alt">
+        <div class="section-header">
+          <h2>Trending Festivals</h2>
+          <a href="#festivals" class="see-all" data-page="festivals">Explore festivals →</a>
+        </div>
+        <div class="cards-grid" id="trendingFestivals"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2>Popular Artists</h2>
+          <a href="#artists" class="see-all" data-page="artists">View all →</a>
+        </div>
+        <div class="artists-row" id="popularArtists"></div>
+      </section>
+
+      <section class="section genres-section">
+        <div class="section-header">
+          <h2>Browse by Genre</h2>
+        </div>
+        <div class="genre-pills" id="genrePills"></div>
+      </section>
+
+      <section class="section cta-section">
+        <div class="cta-card glass">
+          <h2>Never Miss a Show</h2>
+          <p>Get personalized recommendations and last-minute alerts.</p>
+          <button class="btn-primary" data-page="match">Try Smart Festival Match</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- EXPLORE PAGE -->
+    <section id="page-explore" class="page">
+      <div class="page-header">
+        <h1>Explore Events</h1>
+        <p>Search, filter and discover live music near you</p>
+      </div>
+      <div class="filters-bar glass">
+        <input type="text" id="searchInput" placeholder="Search events, artists, venues..." />
+        <select id="filterGenre">
+          <option value="">All Genres</option>
+          <option value="Rock">Rock</option>
+          <option value="Pop">Pop</option>
+          <option value="EDM">EDM</option>
+          <option value="Hip-Hop">Hip-Hop</option>
+          <option value="Jazz">Jazz</option>
+          <option value="Classical">Classical</option>
+          <option value="Indie">Indie</option>
+          <option value="Bollywood">Bollywood</option>
+        </select>
+        <select id="filterCity">
+          <option value="">All Cities</option>
+        </select>
+        <select id="filterSort">
+          <option value="date">Sort by Date</option>
+          <option value="popularity">Sort by Popularity</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+        </select>
+        <button class="btn-secondary" id="clearFilters">Clear</button>
+      </div>
+      <div class="results-info"><span id="resultsCount">0</span> events found</div>
+      <div class="cards-grid" id="exploreEvents"></div>
+      <div class="empty-state" id="exploreEmpty" style="display:none;">
+        <p>No events match your filters. Try adjusting search criteria.</p>
+      </div>
+    </section>
+
+    <!-- EVENT DETAIL (modal-style overlay) -->
+    <section id="page-event" class="page">
+      <div class="event-detail" id="eventDetail"></div>
+    </section>
+
+    <!-- ARTISTS PAGE -->
+    <section id="page-artists" class="page">
+      <div class="page-header">
+        <h1>Artists</h1>
+        <p>Discover artists and their upcoming performances</p>
+      </div>
+      <div class="artists-grid" id="artistsGrid"></div>
+    </section>
+
+    <!-- FESTIVALS PAGE -->
+    <section id="page-festivals" class="page">
+      <div class="page-header">
+        <h1>Music Festivals</h1>
+        <p>Multi-day experiences and legendary lineups</p>
+      </div>
+      <div class="cards-grid" id="festivalsGrid"></div>
+    </section>
+
+    <!-- MAP PAGE -->
+    <section id="page-map" class="page">
+      <div class="page-header">
+        <h1>Event Map</h1>
+        <p>Explore concert venues and festival locations</p>
+      </div>
+      <div id="map" class="map-container"></div>
+      <div class="map-events" id="mapEventsList"></div>
+    </section>
+
+    <!-- WISHLIST PAGE -->
+    <section id="page-wishlist" class="page">
+      <div class="page-header">
+        <h1>My Wishlist</h1>
+        <p>Your saved concerts and festivals</p>
+      </div>
+      <div class="cards-grid" id="wishlistEvents"></div>
+      <div class="empty-state" id="wishlistEmpty">
+        <p>No saved events yet. Browse and tap the heart to save!</p>
+        <button class="btn-primary" data-page="explore">Explore Events</button>
+      </div>
+    </section>
+
+    <!-- BUDGET PLANNER -->
+    <section id="page-planner" class="page">
+      <div class="page-header">
+        <h1>Concert Budget Planner</h1>
+        <p>Estimate total costs for your next music experience</p>
+      </div>
+      <div class="planner-layout">
+        <div class="planner-form glass">
+          <h3>Plan Your Trip</h3>
+          <label>Select Event</label>
+          <select id="plannerEvent"></select>
+          <label>Ticket Category</label>
+          <select id="plannerTicket">
+            <option value="general">General Admission</option>
+            <option value="vip">VIP</option>
+            <option value="premium">Premium / Front</option>
+          </select>
+          <label>Number of Tickets</label>
+          <input type="number" id="plannerTickets" value="2" min="1" max="10" />
+          <label>Travel Distance (km)</label>
+          <input type="number" id="plannerDistance" value="50" min="0" />
+          <label>Transport Mode</label>
+          <select id="plannerTransport">
+            <option value="car">Car / Ride-share</option>
+            <option value="train">Train / Bus</option>
+            <option value="flight">Flight</option>
+            <option value="none">Local / Walk</option>
+          </select>
+          <label>Nights of Stay</label>
+          <input type="number" id="plannerNights" value="1" min="0" max="14" />
+          <label>Food Budget per Day ($)</label>
+          <input type="number" id="plannerFood" value="40" min="0" />
+          <button class="btn-primary full" id="calcBudget">Calculate Budget</button>
+        </div>
+        <div class="planner-result glass" id="budgetResult">
+          <h3>Estimated Total</h3>
+          <div class="budget-total" id="budgetTotal">$0</div>
+          <ul class="budget-breakdown" id="budgetBreakdown"></ul>
+          <p class="budget-note">Estimates only. Actual prices may vary. Always check official sources.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SMART MATCH -->
+    <section id="page-match" class="page">
+      <div class="page-header">
+        <h1>Smart Festival Match</h1>
+        <p>Tell us your preferences and we’ll recommend the perfect events</p>
+      </div>
+      <div class="match-form glass">
+        <div class="form-row">
+          <label>Favourite Genres (select multiple)</label>
+          <div class="checkbox-group" id="matchGenres">
+            <label><input type="checkbox" value="Rock" /> Rock</label>
+            <label><input type="checkbox" value="Pop" /> Pop</label>
+            <label><input type="checkbox" value="EDM" /> EDM</label>
+            <label><input type="checkbox" value="Hip-Hop" /> Hip-Hop</label>
+            <label><input type="checkbox" value="Jazz" /> Jazz</label>
+            <label><input type="checkbox" value="Classical" /> Classical</label>
+            <label><input type="checkbox" value="Indie" /> Indie</label>
+            <label><input type="checkbox" value="Bollywood" /> Bollywood</label>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>Preferred City / Region</label>
+          <select id="matchCity">
+            <option value="">Any Location</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Max Budget per Ticket ($)</label>
+          <input type="number" id="matchBudget" value="150" min="20" max="1000" />
+        </div>
+        <div class="form-row">
+          <label>When?</label>
+          <select id="matchWhen">
+            <option value="any">Any time</option>
+            <option value="soon">Next 30 days</option>
+            <option value="month">This month</option>
+            <option value="quarter">Next 3 months</option>
+          </select>
+        </div>
+        <button class="btn-primary full" id="runMatch">Find My Matches</button>
+      </div>
+      <div class="cards-grid" id="matchResults"></div>
+      <div class="empty-state" id="matchEmpty" style="display:none;">
+        <p>No strong matches found. Try broadening your preferences.</p>
+      </div>
+    </section>
+
+    <!-- LAST MINUTE -->
+    <section id="page-lastminute" class="page">
+      <div class="page-header">
+        <h1>Last-Minute Concerts</h1>
+        <p>Events happening in the next 48 hours</p>
+      </div>
+      <div class="cards-grid" id="lastMinuteEvents"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span class="logo-icon">♪</span>
+        <span>CONCERT FINDER</span>
+        <p>Discover. Explore. Experience.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home" data-page="home">Home</a>
+        <a href="#explore" data-page="explore">Explore</a>
+        <a href="#artists" data-page="artists">Artists</a>
+        <a href="#festivals" data-page="festivals">Festivals</a>
+        <a href="#wishlist" data-page="wishlist">Wishlist</a>
+        <a href="#planner" data-page="planner">Budget Planner</a>
+      </div>
+      <div class="footer-note">
+        <p>Demo data for portfolio use. Replace with live Ticketmaster / Songkick API key for production.</p>
+        <p>© 2026 Concert Festival Finder. Built for portfolio demonstration.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Countdown floating (shown on event detail) -->
+  <div id="countdownBar" class="countdown-bar" style="display:none;">
+    <span id="countdownLabel">Event starts in</span>
+    <span id="countdownTimer">--d --h --m --s</span>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
